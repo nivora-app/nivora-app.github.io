@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>NIVORA · Family invite</title>
+<style>
+  :root { --midnight:#141C22; --navy:#1D2833; --copper:#D4A066; --ivory:#F5EFE6; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--midnight); color:var(--ivory);
+         font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { width:100%; max-width:420px; background:var(--navy); border-radius:20px; padding:32px 24px; text-align:center; }
+  .brand { letter-spacing:.35em; font-weight:600; font-size:28px; margin:12px 0 4px; }
+  .tag { color:var(--copper); font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin-bottom:24px; }
+  h1 { font-size:20px; margin:0 0 8px; }
+  p { color:#C9C2B8; line-height:1.5; font-size:15px; margin:8px 0; }
+  .btn { display:block; width:100%; margin:24px 0 12px; padding:16px; border-radius:999px; border:0;
+         background:var(--copper); color:var(--midnight); font-size:17px; font-weight:600; text-decoration:none; }
+  .hi { margin-top:20px; padding-top:16px; border-top:1px solid #2B3845; }
+  .err { color:#E89A8A; }
+  svg { width:56px; height:56px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20v26H44V36L20 56H8z" fill="none" stroke="#D4A066" stroke-width="6" stroke-linejoin="round"/><rect x="26" y="40" width="10" height="14" fill="#F5EFE6"/></svg>
+  <div class="brand">NIVORA</div>
+  <div class="tag">Manage · Track · Grow</div>
+  <div id="ok">
+    <h1>You're invited to the family's NIVORA</h1>
+    <p>Tap the button to open the app and create your own login. The invite works once.</p>
+    <a class="btn" id="open" href="#">Open in NIVORA</a>
+    <p>Don't have the app yet? Ask the family admin for the NIVORA app, install it, then tap this link again.</p>
+    <div class="hi">
+      <p>आपको परिवार के NIVORA में बुलाया गया है। ऐप खोलकर अपना लॉगिन बनाने के लिए ऊपर का बटन दबाएँ। यह निमंत्रण एक बार ही चलता है।</p>
+    </div>
+  </div>
+  <div id="bad" hidden>
+    <h1 class="err">This invite link is incomplete</h1>
+    <p>Ask the family admin to send a new invite.</p>
+  </div>
+</div>
+<script>
+  // The invite stays in the part after '#', which browsers never send to any server. Nothing is stored or tracked.
+  (function () {
+    var m = /^#(v1\.[A-Za-z0-9_-]+)$/.exec(location.hash);
+    if (!m) { document.getElementById('ok').hidden = true; document.getElementById('bad').hidden = false; return; }
+    var payload = m[1];
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var href = isAndroid
+      ? 'intent://join/' + payload + '#Intent;scheme=nivora;package=com.nivora.app;end'
+      : 'nivora://join/' + payload;
+    document.getElementById('open').setAttribute('href', href);
+  })();
+</script>
+</body>
+</html>
