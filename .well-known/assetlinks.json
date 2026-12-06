@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nivora.app",
+      "sha256_cert_fingerprints": ["E7:70:93:7B:5A:4D:96:16:17:15:5D:E3:9B:51:C0:C7:59:58:F3:39:EA:AC:19:17:36:46:C3:DB:A0:16:43:D8"]
+    }
+  }
+]
